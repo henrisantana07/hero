@@ -74,28 +74,22 @@ const projetos = [
 ];
 
 const habilidades = [
-  "JavaScript", "TypeScript", "Java", "SQL", "PostgreSQL", "Node.js", "C++",
-  "Supabase", "HTML", "CSS", "Tailwind", "GSAP", "Lógica de programação",
-  "Algoritmos", "Documentação técnica",
+  { nome: "JavaScript", categoria: "Linguagem", Icone: IconeCodigo },
+  { nome: "TypeScript", categoria: "Linguagem", Icone: IconeTypeScript },
+  { nome: "Java", categoria: "Linguagem", Icone: IconeJava },
+  { nome: "SQL", categoria: "Banco de dados", Icone: IconeBanco },
+  { nome: "PostgreSQL", categoria: "Banco de dados", Icone: IconePostgres },
+  { nome: "Node.js", categoria: "Ferramenta", Icone: IconeNode },
+  { nome: "C++", categoria: "Linguagem", Icone: IconeCpp },
+  { nome: "Supabase", categoria: "Ferramenta", Icone: IconeSupabase },
+  { nome: "HTML", categoria: "Linguagem", Icone: IconeHtml },
+  { nome: "CSS", categoria: "Linguagem", Icone: IconeCss },
+  { nome: "Tailwind", categoria: "Ferramenta", Icone: IconeTailwind },
+  { nome: "GSAP", categoria: "Ferramenta", Icone: IconeGsap },
+  { nome: "Lógica de programação", categoria: "Soft skill", Icone: IconeLogica },
+  { nome: "Algoritmos", categoria: "Soft skill", Icone: IconeAlgoritmo },
+  { nome: "Documentação técnica", categoria: "Soft skill", Icone: IconeDocumento },
 ];
-
-const iconesPorHabilidade: Record<string, Icone> = {
-  "JavaScript": IconeCodigo,
-  "TypeScript": IconeTypeScript,
-  "Java": IconeJava,
-  "SQL": IconeBanco,
-  "PostgreSQL": IconePostgres,
-  "Node.js": IconeNode,
-  "C++": IconeCpp,
-  "Supabase": IconeSupabase,
-  "HTML": IconeHtml,
-  "CSS": IconeCss,
-  "Tailwind": IconeTailwind,
-  "GSAP": IconeGsap,
-  "Lógica de programação": IconeLogica,
-  "Algoritmos": IconeAlgoritmo,
-  "Documentação técnica": IconeDocumento,
-};
 
 /** Ordenado pelo início de cada período, do mais antigo para o mais recente. */
 const linhaDoTempo: {
@@ -174,6 +168,7 @@ export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
   const carrossel = useRef<HTMLDivElement>(null);
   const carrosselHabit = useRef<HTMLDivElement>(null);
+  const habilidadesSection = useRef<HTMLDivElement>(null);
   const trajetoriaWrap = useRef<HTMLDivElement>(null);
   const [indice, setIndice] = useState(0);
 
@@ -298,6 +293,33 @@ export default function Portfolio() {
             stagger: 0.1,
             ease: EASE.out,
             scrollTrigger: { trigger: "#projetos", start: "top 78%", once: true },
+          });
+
+          if (habilidadesSection.current) {
+            gsap.from(".habilidade-card", {
+              y: 16,
+              autoAlpha: 0,
+              duration: 0.5,
+              stagger: 0.05,
+              ease: EASE.out,
+              scrollTrigger: {
+                trigger: habilidadesSection.current,
+                start: "top 85%",
+                once: true,
+              },
+            });
+          }
+
+          gsap.from(".habilidade-icone", {
+            drawSVG: "0%",
+            duration: 0.6,
+            stagger: 0.08,
+            ease: EASE.out,
+            scrollTrigger: {
+              trigger: habilidadesSection.current,
+              start: "top 85%",
+              once: true,
+            },
           });
 
           const marcarAtivo = (id: string) => {
@@ -538,24 +560,25 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section data-reveal id="habilidades" className="overflow-x-clip pb-24 pt-16 sm:pb-32 sm:pt-20">
+        <section data-reveal id="habilidades" className="overflow-x-clip pb-24 pt-16 sm:pb-32 sm:pt-20" ref={habilidadesSection}>
           <Cabecalho n="03" titulo="Habilidades" meta="Stack" />
           <div className="edge mt-8 overflow-hidden">
             <div ref={carrosselHabit} className="flex w-max items-center" aria-label="Stack de tecnologias">
               {[0, 1].map((copia) => (
                 <div key={copia} className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={copia === 1 ? true : undefined}>
-                  {habilidades.map((habilidade, indice) => {
-                    const Icone = iconesPorHabilidade[habilidade] ?? IconeCodigo;
-                    return (
-                      <div
-                        key={`${habilidade}-${indice}`}
-                        className="group flex shrink-0 items-center gap-4 border border-line bg-ink/5 px-5 py-3.5 transition-colors duration-300 hover:border-acid"
-                      >
-                        <Icone className="h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid" />
-                        <span className="whitespace-nowrap font-mono text-sm text-ink transition-colors duration-300 group-hover:text-acid">{habilidade}</span>
-                      </div>
-                    );
-                  })}
+                  {habilidades.map(({ nome, categoria, Icone }, indice) => (
+                    <div
+                      key={`${nome}-${indice}`}
+                      className="habilidade-card group flex shrink-0 items-center gap-4 border border-line bg-ink/5 px-5 py-3.5 transition-colors duration-300 hover:border-acid focus-visible:border-acid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid/20 rounded-md"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`${nome}, ${categoria}`}
+                    >
+                      <Icone className="habilidade-icone h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid" />
+                      <span className="whitespace-nowrap font-mono text-sm text-ink transition-colors duration-300 group-hover:text-acid">{nome}</span>
+                      <span className="ml-auto font-mono text-[10px] text-muted/60">{categoria}</span>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
