@@ -150,6 +150,7 @@ export default function FundoVorticeNeural({ children, corA = "#b6ff00", corB = 
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     const render = () => {
       pointer.current.x += (pointer.current.tX - pointer.current.x) * 0.2;
@@ -158,10 +159,17 @@ export default function FundoVorticeNeural({ children, corA = "#b6ff00", corB = 
       gl.uniform2f(uPointer, pointer.current.x / w, 1 - pointer.current.y / h);
       gl.uniform1f(uScroll, window.scrollY / (2 * window.innerHeight));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      frame = requestAnimationFrame(render);
+      frame = motionQuery.matches ? 0 : requestAnimationFrame(render);
     };
     pointer.current = { x: w / 2, y: h / 2, tX: w / 2, tY: h / 2 };
     render();
+
+    const onMotionChange = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      render();
+    };
+    motionQuery.addEventListener("change", onMotionChange);
 
     const mover = (e: PointerEvent) => {
       const r = box.getBoundingClientRect();
@@ -171,6 +179,7 @@ export default function FundoVorticeNeural({ children, corA = "#b6ff00", corB = 
     window.addEventListener("pointermove", mover);
     return () => {
       cancelAnimationFrame(frame);
+      motionQuery.removeEventListener("change", onMotionChange);
       ro.disconnect();
       window.removeEventListener("pointermove", mover);
       gl.deleteProgram(program);
