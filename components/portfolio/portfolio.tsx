@@ -247,22 +247,19 @@ export default function Portfolio() {
             },
           );
 
-          gsap.from(".timeline-node", {
-            scale: 0,
-            autoAlpha: 0,
-            duration: 0.5,
-            stagger: 0.12,
-            ease: EASE.out,
-            scrollTrigger: { trigger: ".timeline-list", start: "top 78%", once: true },
-          });
+          const itensTimeline = gsap.utils.toArray<HTMLElement>(".timeline-item", root.current);
 
-          gsap.from(".timeline-item-conteudo", {
-            x: 20,
-            autoAlpha: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: EASE.out,
-            scrollTrigger: { trigger: ".timeline-list", start: "top 78%", once: true },
+          itensTimeline.forEach((item) => {
+            const node = item.querySelector<HTMLElement>(".timeline-node");
+            const conteudo = item.querySelector<HTMLElement>(".timeline-item-conteudo");
+
+            if (node) {
+              gsap.from(node, { scale: 0, autoAlpha: 0, duration: 0.5, ease: EASE.out, scrollTrigger: { trigger: item, start: "top 90%", scrub: true } });
+            }
+
+            if (conteudo) {
+              gsap.fromTo(conteudo, { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, scrollTrigger: { trigger: item, start: "top 90%", scrub: true } });
+            }
           });
 
           gsap.from(".carrossel-card", {
