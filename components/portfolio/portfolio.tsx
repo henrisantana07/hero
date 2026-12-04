@@ -263,10 +263,11 @@ export default function Portfolio() {
                 scrollTrigger: {
                   trigger: wrap,
                   pin: wrap,
-                  start: "top top",
-                  end: "+=250%",
+                  start: "top center",
+                  end: "bottom center",
                   scrub: 1,
                   anticipatePin: 1,
+                  pinSpacing: true,
                 },
               },
             );
