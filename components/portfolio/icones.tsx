@@ -129,7 +129,8 @@ export function IconeExterno(props: Props) {
 export function IconeTypeScript(props: Props) {
   return (
     <Traco {...props}>
-      <path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.5 7 9 4.1-1.5 7-4.8 7-9V6l-7-2.5Z" />
+      <path d="M2 19.5V11l10-7 10 7v8.5L12 14.5Z" />
+      <path d="M12 14.5V8.5M7 11l5 3.5 5-3.5M12 8.5l0-5" />
     </Traco>
   );
 }
@@ -137,8 +138,8 @@ export function IconeTypeScript(props: Props) {
 export function IconeCpp(props: Props) {
   return (
     <Traco {...props}>
-      <path d="M9 7v10c0 1.5 7 1.5 7 0V7Z" />
-      <path d="M15 7v10c0 1.5-7 1.5-7 0V7Z" />
+      <path d="M9 7v10c0 2 7 2 7 0V7c0-2-7-2-7 0Z" />
+      <path d="M15 7v10c0 2-7 2-7 0V7c0-2 7-2 7 0Z" />
     </Traco>
   );
 }
@@ -147,7 +148,7 @@ export function IconeJava(props: Props) {
   return (
     <Traco {...props}>
       <path d="M6.5 8h7v6.5H6.5z" />
-      <path d="M13.5 10h1.8a2.8 2.8 0 0 1 0 5.6H13.5" />
+      <path d="M13.5 10h1.8c1.5 0 2.7 1.2 2.7 2.7s-1.2 2.7-2.7 2.7H13.5" />
       <path d="M8.8 10.5c0-1 .8-1.8 1.6-1.8s1.6.8 1.6 1.8M11.2 10.5c0-1 .8-1.8 1.6-1.8s1.6.8 1.6 1.8" />
     </Traco>
   );
@@ -162,11 +163,30 @@ export function IconeBanco(props: Props) {
   );
 }
 
-export function IconeServidor(props: Props) {
+export function IconePostgres(props: Props) {
   return (
     <Traco {...props}>
-      <rect x="5" y="6" width="14" height="12" rx="2" />
-      <path d="M8.5 10h7M8.5 14h7" />
+      <ellipse cx="12" cy="15.5" rx="7" ry="4" />
+      <path d="M12 15.5c-3 0-5.5-2.4-5.5-5.5S9 4.5 12 4.5s5.5 2.4 5.5 5.5-2.4 5.5-5.5 5.5" />
+      <path d="M8.5 11h7" />
+    </Traco>
+  );
+}
+
+export function IconeNode(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5S7.3 20.5 12 20.5 20.5 16.7 20.5 12 16.7 3.5 12 3.5Z" />
+      <path d="M7 12s-2 5 5 5M17 12s2 5-5 5" />
+    </Traco>
+  );
+}
+
+export function IconeSupabase(props: Props) {
+  return (
+    <Traco {...props}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8 7l2 3 4-5M4 12l4-3 4 5" />
     </Traco>
   );
 }
@@ -193,6 +213,14 @@ export function IconeTailwind(props: Props) {
   return (
     <Traco {...props}>
       <path d="M2 18L8.5 9l4 4L20 4" />
+    </Traco>
+  );
+}
+
+export function IconeHtml(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M12 3.5 2 15h20L12 3.5ZM12 7.5l5 7.5-5 7.5-5-7.5Z" />
     </Traco>
   );
 }
