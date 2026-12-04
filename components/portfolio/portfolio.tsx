@@ -382,7 +382,7 @@ export default function Portfolio() {
                 <span className="inline-block h-px w-6 bg-acid" aria-hidden="true" />
                 Pronto para novos desafios
               </p>
-              <h1 aria-label="Henrique Santana" className="mt-5 font-display text-[clamp(3.5rem,12vw,11rem)] font-bold leading-[0.82] tracking-[-0.07em] text-ink [overflow-wrap:break-word]">
+              <h1 aria-label="Henrique Santana" className="hero-titulo mt-5 font-display font-bold tracking-[-0.07em] text-ink [overflow-wrap:break-word]">
                 <span className="block overflow-hidden pb-2">
                   <span className="hero-line block">Henrique</span>
                 </span>
@@ -407,7 +407,7 @@ export default function Portfolio() {
           <Cabecalho n="01" titulo="Sobre" meta="Serra, ES, Brasil" />
           <div className="edge mt-10 grid gap-10 lg:grid-cols-12 lg:gap-0">
             <div className="bleed-left relative min-h-[420px] min-w-0 overflow-hidden border border-line bg-paper lg:col-span-5 lg:min-h-[620px] lg:border-l-0">
-              <Image src="/henrique.jpg" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-center" />
+              <Image src="/image.png" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-center" />
             </div>
             <div className="min-w-0 lg:col-span-7 lg:pl-10">
               <div className="max-w-[70ch] space-y-5 text-base leading-relaxed text-muted [overflow-wrap:break-word]">

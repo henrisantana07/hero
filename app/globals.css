@@ -19,6 +19,7 @@
   --color-whats: 37 211 102;
   --edge: clamp(20px, 3.2vw, 56px);
   --container: 1440px;
+  --display: clamp(3.5rem, 1rem + min(10vw, 17svh), 18rem);
 }
 
 html,
@@ -75,9 +76,17 @@ body {
 }
 
 .hero-grid {
+  position: fixed;
   background-image: linear-gradient(to right, rgb(var(--color-line)) 1px, transparent 1px);
   background-size: 12.5% 100%;
   opacity: 0.6;
+}
+
+/* Escala fluida da skill desktop-sem-espaco-morto (assets/escala.css):
+   clamp combinando vw e svh para a linha/titulo da hero não estourar telas baixas. */
+.hero-titulo {
+  font-size: clamp(3.5rem, 1rem + min(10vw, 17svh), 18rem);
+  line-height: 0.82;
 }
 
 .edge-band {
