@@ -35,6 +35,7 @@ import {
   IconeTailwind,
   IconeTypeScript,
 } from "./icones";
+import { BoxIcon, type Pack } from "./box-icon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, ScrollToPlugin);
 
@@ -73,22 +74,29 @@ const projetos = [
   },
 ];
 
-const habilidades = [
-  { nome: "JavaScript", categoria: "Linguagem", Icone: IconeCodigo },
-  { nome: "TypeScript", categoria: "Linguagem", Icone: IconeTypeScript },
-  { nome: "Java", categoria: "Linguagem", Icone: IconeJava },
-  { nome: "SQL", categoria: "Banco de dados", Icone: IconeBanco },
-  { nome: "PostgreSQL", categoria: "Banco de dados", Icone: IconePostgres },
-  { nome: "Node.js", categoria: "Ferramenta", Icone: IconeNode },
-  { nome: "C++", categoria: "Linguagem", Icone: IconeCpp },
-  { nome: "Supabase", categoria: "Ferramenta", Icone: IconeSupabase },
-  { nome: "HTML", categoria: "Linguagem", Icone: IconeHtml },
-  { nome: "CSS", categoria: "Linguagem", Icone: IconeCss },
-  { nome: "Tailwind", categoria: "Ferramenta", Icone: IconeTailwind },
-  { nome: "GSAP", categoria: "Ferramenta", Icone: IconeGsap },
-  { nome: "Lógica de programação", categoria: "Soft skill", Icone: IconeLogica },
-  { nome: "Algoritmos", categoria: "Soft skill", Icone: IconeAlgoritmo },
-  { nome: "Documentação técnica", categoria: "Soft skill", Icone: IconeDocumento },
+type Habilidade = {
+  nome: string;
+  categoria: string;
+  iconName: string;
+  pack: Pack;
+};
+
+const habilidades: Habilidade[] = [
+  { nome: "JavaScript", categoria: "Linguagem", iconName: "javascript", pack: "brands" },
+  { nome: "TypeScript", categoria: "Linguagem", iconName: "typescript", pack: "brands" },
+  { nome: "Java", categoria: "Linguagem", iconName: "java", pack: "brands" },
+  { nome: "SQL", categoria: "Banco de dados", iconName: "database", pack: "basic" },
+  { nome: "PostgreSQL", categoria: "Banco de dados", iconName: "postgresql", pack: "brands" },
+  { nome: "Node.js", categoria: "Ferramenta", iconName: "nodejs", pack: "brands" },
+  { nome: "C++", categoria: "Linguagem", iconName: "cplusplus", pack: "brands" },
+  { nome: "Supabase", categoria: "Ferramenta", iconName: "supabase", pack: "brands" },
+  { nome: "HTML", categoria: "Linguagem", iconName: "html5", pack: "brands" },
+  { nome: "CSS", categoria: "Linguagem", iconName: "css3", pack: "brands" },
+  { nome: "Tailwind", categoria: "Ferramenta", iconName: "tailwindcss", pack: "brands" },
+  { nome: "GSAP", categoria: "Ferramenta", iconName: "codePlain", pack: "basic" },
+  { nome: "Lógica de programação", categoria: "Soft skill", iconName: "brain", pack: "basic" },
+  { nome: "Algoritmos", categoria: "Soft skill", iconName: "code", pack: "basic" },
+  { nome: "Documentação técnica", categoria: "Soft skill", iconName: "book", pack: "basic" },
 ];
 
 /** Ordenado pelo início de cada período, do mais antigo para o mais recente. */
@@ -566,7 +574,7 @@ export default function Portfolio() {
             <div ref={carrosselHabit} className="flex w-max items-center" aria-label="Stack de tecnologias">
               {[0, 1].map((copia) => (
                 <div key={copia} className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={copia === 1 ? true : undefined}>
-                  {habilidades.map(({ nome, categoria, Icone }, indice) => (
+                  {habilidades.map(({ nome, categoria, iconName, pack }, indice) => (
                     <div
                       key={`${nome}-${indice}`}
                       className="habilidade-card group flex shrink-0 items-center gap-4 border border-line bg-ink/5 px-5 py-3.5 transition-colors duration-300 hover:border-acid focus-visible:border-acid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid/20 rounded-md"
@@ -574,7 +582,11 @@ export default function Portfolio() {
                       tabIndex={0}
                       aria-label={`${nome}, ${categoria}`}
                     >
-                      <Icone className="habilidade-icone h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid" />
+                      <BoxIcon
+                        nome={iconName}
+                        pack={pack}
+                        className="habilidade-icone h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid"
+                      />
                       <span className="whitespace-nowrap font-mono text-sm text-ink transition-colors duration-300 group-hover:text-acid">{nome}</span>
                       <span className="ml-auto font-mono text-[10px] text-muted/60">{categoria}</span>
                     </div>
