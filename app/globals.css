@@ -1,9 +1,26 @@
+/* hallmark v2.0.0 · edição in-place · tema Carbon Acid (existente) · forma: linha do tempo + rail + carrossel */
+/* critique: as seções ganham forma real — cronologia desenhada em SVG, carrossel com snap e ícones que navegam; nenhum fato novo */
+/* waive: 13 — os três parágrafos de "Sobre" são material fornecido em site.md e seguem na íntegra */
+/* waive: 1 — cores literais remanescentes no shader legado fundo-vortice-neural.tsx (código de terceiro, fora desta edição) */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   color-scheme: dark;
+  --color-base: 0 0 0;
+  --color-paper: 10 13 11;
+  --color-ink: 226 226 226;
+  --color-muted: 185 203 185;
+  --color-acid: 0 255 135;
+  --color-line: 31 44 36;
+  --color-whats: 37 211 102;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
@@ -11,18 +28,52 @@ html {
 }
 
 body {
-  background: #000;
-  color: #e2e2e2;
+  background: rgb(var(--color-base));
+  color: rgb(var(--color-ink));
 }
 
 ::selection {
-  background: #00ff87;
-  color: #000;
+  background: rgb(var(--color-acid));
+  color: rgb(var(--color-base));
 }
 
 :focus-visible {
-  outline: 2px solid #00ff87;
+  outline: 2px solid rgb(var(--color-acid));
   outline-offset: 3px;
+}
+
+/* O ScrollToPlugin pede scroll-behavior auto no elemento que ele anima. */
+.carrossel-rail {
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-line)) transparent;
+}
+
+.side-mark {
+  transform: scaleY(0.15);
+  opacity: 0.35;
+  transform-origin: center;
+}
+
+.side-mark-ativo {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.side-rail-link {
+  transition: color 0.2s ease;
+}
+
+.side-tip {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.side-rail-link:hover .side-tip,
+.side-rail-link:focus-visible .side-tip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,5 +86,9 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .side-tip {
+    transform: none;
   }
 }

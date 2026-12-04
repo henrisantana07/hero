@@ -5,11 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        acid: "#00FF87",
-        ink: "#E2E2E2",
-        muted: "#B9CBB9",
-        line: "#1F2C24",
-        whats: "#25D366",
+        base: "rgb(var(--color-base) / <alpha-value>)",
+        paper: "rgb(var(--color-paper) / <alpha-value>)",
+        acid: "rgb(var(--color-acid) / <alpha-value>)",
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
+        line: "rgb(var(--color-line) / <alpha-value>)",
+        whats: "rgb(var(--color-whats) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "sans-serif"],
