@@ -24,6 +24,7 @@ const icones = {
   codePlain: "basic/bx-code.svg",
   book: "basic/bx-book.svg",
   brain: "basic/bx-brain.svg",
+  motion: "basic/bx-motion.svg",
 };
 
 const conteudos = {};

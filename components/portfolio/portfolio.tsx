@@ -93,7 +93,7 @@ const habilidades: Habilidade[] = [
   { nome: "HTML", categoria: "Linguagem", iconName: "html5", pack: "brands" },
   { nome: "CSS", categoria: "Linguagem", iconName: "css3", pack: "brands" },
   { nome: "Tailwind", categoria: "Ferramenta", iconName: "tailwindcss", pack: "brands" },
-  { nome: "GSAP", categoria: "Ferramenta", iconName: "codePlain", pack: "basic" },
+  { nome: "GSAP", categoria: "Ferramenta", iconName: "motion", pack: "basic" },
   { nome: "Lógica de programação", categoria: "Soft skill", iconName: "brain", pack: "basic" },
   { nome: "Algoritmos", categoria: "Soft skill", iconName: "code", pack: "basic" },
   { nome: "Documentação técnica", categoria: "Soft skill", iconName: "book", pack: "basic" },
