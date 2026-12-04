@@ -16,6 +16,7 @@ const icones = {
   postgresql: "brands/bx-postgresql.svg",
   supabase: "brands/bx-supabase.svg",
   cplusplus: "brands/bx-c-plus-plus.svg",
+  gsap: "brands/bx-gsap.svg",
 
   // Basic (outline, animáveis com DrawSVG)
   code: "basic/bx-code-alt.svg",
