@@ -174,6 +174,7 @@ export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
   const carrossel = useRef<HTMLDivElement>(null);
   const carrosselHabit = useRef<HTMLDivElement>(null);
+  const trajetoriaWrap = useRef<HTMLDivElement>(null);
   const [indice, setIndice] = useState(0);
 
   const irPara = useCallback((passo: -1 | 1) => {
@@ -213,6 +214,8 @@ export default function Portfolio() {
         (context) => {
           if (context.conditions?.reduceMotion) return;
 
+          const wrap = trajetoriaWrap.current;
+
           gsap
             .timeline({ defaults: { ease: EASE.out } })
             .from(".hero-line", { yPercent: 110, duration: DUR.heroLine, stagger: 0.1 })
@@ -250,15 +253,24 @@ export default function Portfolio() {
             },
           );
 
-          gsap.fromTo(
-            ".timeline-progress",
-            { drawSVG: "0%" },
-            {
-              drawSVG: "100%",
-              ease: "none",
-              scrollTrigger: { trigger: "#trajetoria", start: "top 80%", end: "bottom 65%", scrub: 0.4 },
-            },
-          );
+          if (wrap) {
+            gsap.fromTo(
+              ".timeline-progress",
+              { drawSVG: "0%" },
+              {
+                drawSVG: "100%",
+                ease: "none",
+                scrollTrigger: {
+                  trigger: wrap,
+                  pin: wrap,
+                  start: "top center",
+                  end: "+=300%",
+                  scrub: 1,
+                  anticipatePin: 1,
+                },
+              },
+            );
+          }
 
           const itensTimeline = gsap.utils.toArray<HTMLElement>(".timeline-item", root.current);
 
@@ -549,7 +561,7 @@ export default function Portfolio() {
         <section data-reveal id="trajetoria" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
           <Cabecalho n="04" titulo="Trajetória" meta="2022 — 2026" />
           <div className="edge mt-12">
-            <div className="relative pl-16">
+            <div className="relative pl-16" ref={trajetoriaWrap}>
             <svg className="pointer-events-none absolute bottom-2 left-[13px] top-2 w-1.5 text-line" aria-hidden="true" viewBox="0 0 2 100" preserveAspectRatio="none">
               <line x1="1" y1="0" x2="1" y2="100" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             </svg>
