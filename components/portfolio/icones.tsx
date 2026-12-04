@@ -125,3 +125,93 @@ export function IconeExterno(props: Props) {
     </Traco>
   );
 }
+
+export function IconeTypeScript(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.5 7 9 4.1-1.5 7-4.8 7-9V6l-7-2.5Z" />
+    </Traco>
+  );
+}
+
+export function IconeCpp(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M9 7v10c0 1.5 7 1.5 7 0V7Z" />
+      <path d="M15 7v10c0 1.5-7 1.5-7 0V7Z" />
+    </Traco>
+  );
+}
+
+export function IconeJava(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M6.5 8h7v6.5H6.5z" />
+      <path d="M13.5 10h1.8a2.8 2.8 0 0 1 0 5.6H13.5" />
+      <path d="M8.8 10.5c0-1 .8-1.8 1.6-1.8s1.6.8 1.6 1.8M11.2 10.5c0-1 .8-1.8 1.6-1.8s1.6.8 1.6 1.8" />
+    </Traco>
+  );
+}
+
+export function IconeBanco(props: Props) {
+  return (
+    <Traco {...props}>
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="3.5" />
+      <path d="M4.5 5.5v13c0 1.6 3.3 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13c0-1.6-3.3-2.8-7.5-2.8s-7.5 1.2-7.5 2.8z" />
+    </Traco>
+  );
+}
+
+export function IconeServidor(props: Props) {
+  return (
+    <Traco {...props}>
+      <rect x="5" y="6" width="14" height="12" rx="2" />
+      <path d="M8.5 10h7M8.5 14h7" />
+    </Traco>
+  );
+}
+
+export function IconeGsap(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M8 5.5v13l11-6.5-11-6.5z" />
+    </Traco>
+  );
+}
+
+export function IconeCss(props: Props) {
+  return (
+    <Traco {...props}>
+      <circle cx="8" cy="8" r="3.4" fill="currentColor" stroke="none" />
+      <circle cx="16" cy="8" r="3.4" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="17" r="3.4" fill="currentColor" stroke="none" />
+    </Traco>
+  );
+}
+
+export function IconeTailwind(props: Props) {
+  return (
+    <Traco {...props}>
+      <path d="M2 18L8.5 9l4 4L20 4" />
+    </Traco>
+  );
+}
+
+export function IconeLogica(props: Props) {
+  return (
+    <Traco {...props}>
+      <circle cx="12" cy="10.5" r="5.5" />
+      <path d="M12 15v3.5M8.5 19h7" />
+    </Traco>
+  );
+}
+
+export function IconeAlgoritmo(props: Props) {
+  return (
+    <Traco {...props}>
+      <rect x="3" y="4" width="7" height="6" rx="1" />
+      <rect x="14" y="4" width="7" height="6" rx="1" />
+      <path d="M10 7h4M7 10v6M17 10v6" />
+    </Traco>
+  );
+}

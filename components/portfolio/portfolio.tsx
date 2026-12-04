@@ -9,18 +9,28 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
 import FundoVorticeNeural from "@/components/integra/fundo-vortice-neural";
 import {
+  IconeAlgoritmo,
   IconeAnterior,
+  IconeBanco,
   IconeCodigo,
+  IconeCpp,
+  IconeCss,
   IconeDocumento,
   IconeEnvelope,
   IconeEscudo,
   IconeExterno,
+  IconeGsap,
+  IconeJava,
+  IconeLogica,
   IconeLivro,
   IconePastas,
   IconePessoa,
   IconeProximo,
   IconeRelogio,
+  IconeServidor,
   IconeTerminal,
+  IconeTailwind,
+  IconeTypeScript,
 } from "./icones";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, ScrollToPlugin);
@@ -68,19 +78,19 @@ const habilidades = [
 
 const iconesPorHabilidade: Record<string, Icone> = {
   "JavaScript": IconeCodigo,
-  "TypeScript": IconeCodigo,
-  "Java": IconeCodigo,
-  "SQL": IconeCodigo,
-  "PostgreSQL": IconeCodigo,
+  "TypeScript": IconeTypeScript,
+  "Java": IconeJava,
+  "SQL": IconeBanco,
+  "PostgreSQL": IconeBanco,
   "Node.js": IconeTerminal,
-  "C++": IconeCodigo,
-  "Supabase": IconeExterno,
+  "C++": IconeCpp,
+  "Supabase": IconeServidor,
   "HTML": IconeDocumento,
-  "CSS": IconeCodigo,
-  "Tailwind": IconeCodigo,
-  "GSAP": IconeCodigo,
-  "Lógica de programação": IconeCodigo,
-  "Algoritmos": IconeCodigo,
+  "CSS": IconeCss,
+  "Tailwind": IconeTailwind,
+  "GSAP": IconeGsap,
+  "Lógica de programação": IconeLogica,
+  "Algoritmos": IconeAlgoritmo,
   "Documentação técnica": IconeDocumento,
 };
 
@@ -518,9 +528,12 @@ export default function Portfolio() {
                   {habilidades.map((habilidade, indice) => {
                     const Icone = iconesPorHabilidade[habilidade] ?? IconeCodigo;
                     return (
-                      <div key={`${habilidade}-${indice}`} className="flex shrink-0 items-center gap-4">
-                        <Icone className="h-6 w-6 text-muted" />
-                        <span className="whitespace-nowrap font-mono text-sm text-ink">{habilidade}</span>
+                      <div
+                        key={`${habilidade}-${indice}`}
+                        className="group flex shrink-0 items-center gap-4 border border-line bg-ink/5 px-5 py-3.5 transition-colors duration-300 hover:border-acid"
+                      >
+                        <Icone className="h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid" />
+                        <span className="whitespace-nowrap font-mono text-sm text-ink transition-colors duration-300 group-hover:text-acid">{habilidade}</span>
                       </div>
                     );
                   })}
