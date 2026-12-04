@@ -12,16 +12,28 @@ html {
 
 body {
   background: #000;
-  color: #f2f1ee;
+  color: #e2e2e2;
 }
 
 ::selection {
-  background: #b6ff00;
+  background: #00ff87;
   color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid #00ff87;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
