@@ -441,10 +441,10 @@ export default function Portfolio() {
             Henrique Santana
           </a>
           <nav aria-label="Navegação principal" className="flex items-center gap-3 font-mono text-[10px] text-muted sm:gap-7 sm:text-xs">
-            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="#projetos">Projetos</a>
-            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="#trajetoria">Trajetória</a>
-            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="#contato">Contato</a>
-            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="https://portifolio-bay-zeta.vercel.app/curriculo.pdf" target="_blank" rel="noreferrer">Currículo</a>
+            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="#projetos">Projetos</a>
+            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="#trajetoria">Trajetória</a>
+            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="#contato">Contato</a>
+            <a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="https://portifolio-bay-zeta.vercel.app/curriculo.pdf" target="_blank" rel="noreferrer">Currículo</a>
           </nav>
         </div>
       </header>
@@ -486,15 +486,15 @@ export default function Portfolio() {
               <Image src="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-center" />
             </div>
             <div className="min-w-0 lg:col-span-7 lg:pl-10">
-              <div className="max-w-[70ch] space-y-5 text-base leading-relaxed text-muted [overflow-wrap:break-word]">
+              <div className="max-w-[70ch] space-y-6 text-base leading-relaxed text-muted [overflow-wrap:break-word]">
                 <p>
-                  Concluí o Curso Técnico em Manutenção e Suporte em Informática Integrado ao Ensino Médio e possuo formação complementar em Desenvolvimento de Sistemas pelo SENAI. Durante minha trajetória, desenvolvi conhecimentos em suporte técnico, manutenção de computadores, redes de computadores, sistemas operacionais, hardware, software e infraestrutura de TI, participando de atividades práticas voltadas à resolução de problemas e atendimento a usuários.
+                  Técnico em Manutenção e Suporte em Informática integrado ao Ensino Médio, com formação em Desenvolvimento de Sistemas pelo SENAI. Atuo em suporte técnico, redes, sistemas operacionais e infraestrutura de TI, com foco em resolução de problemas e atendimento ao usuário.
                 </p>
                 <p>
-                  Além da base em infraestrutura, venho ampliando minhas competências em desenvolvimento web, programação, banco de dados, APIs, desenvolvimento front-end e back-end, buscando aplicar boas práticas na criação de sistemas e aplicações modernas. Essa combinação entre suporte e desenvolvimento proporciona uma visão abrangente dos processos e soluções em Tecnologia da Informação.
+                  Expandi minhas competências para desenvolvimento web — TypeScript, Tailwind, Java e PostgreSQL — aplicando boas práticas na criação de sistemas e aplicações modernas. Minha visão combina suporte e desenvolvimento para entregar soluções eficientes e escaláveis.
                 </p>
                 <p>
-                  Atualmente, direciono minha carreira para Desenvolvimento Full Stack, com interesse em tecnologias web, integração de APIs, autenticação de usuários, bancos de dados e arquitetura de software. Tenho perfil proativo, facilidade para aprender novas tecnologias e foco em criar soluções eficientes, escaláveis e alinhadas às necessidades dos usuários e das empresas.
+                  Direciono minha carreira para Desenvolvimento Full Stack, com interesse em integração de APIs, autenticação, bancos de dados e arquitetura de software. Perfil proativo, facilidade para aprender novas tecnologias e foco nas necessidades dos usuários e das empresas.
                 </p>
               </div>
             </div>
@@ -635,7 +635,7 @@ export default function Portfolio() {
               <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
                 {certificacoes.map((cert) => (
                   <li key={cert.nome}>
-                    <a href={cert.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-acid">
+                    <a href={cert.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-acid focus-visible:text-acid">
                       <IconeEscudo className="h-3.5 w-3.5" />
                       {cert.nome}
                     </a>
@@ -657,11 +657,11 @@ export default function Portfolio() {
                 Respondo em até um dia útil. Também estou disponível por e-mail e WhatsApp.
               </p>
               <ul className="mt-8 border-t border-line font-mono text-xs">
-                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="mailto:henrisantana07@gmail.com">henrisantana07@gmail.com</a></li>
-                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center text-whats transition-opacity hover:opacity-80" href="https://wa.me/5527997612988" target="_blank" rel="noreferrer">(27) 99761-2988</a></li>
-                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="https://github.com/henrisantana07" target="_blank" rel="noreferrer">GitHub</a></li>
-                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="https://www.linkedin.com/in/henrique-santana-017b45223/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid" href="https://portifolio-bay-zeta.vercel.app/curriculo.pdf" target="_blank" rel="noreferrer">Currículo em PDF</a></li>
+                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="mailto:henrisantana07@gmail.com">henrisantana07@gmail.com</a></li>
+                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center text-whats transition-opacity hover:opacity-80 focus-visible:opacity-100" href="https://wa.me/5527997612988" target="_blank" rel="noreferrer">(27) 99761-2988</a></li>
+                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="https://github.com/henrisantana07" target="_blank" rel="noreferrer">GitHub</a></li>
+                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="https://www.linkedin.com/in/henrique-santana-017b45223/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li className="border-b border-line"><a className="inline-flex min-h-11 items-center transition-colors hover:text-acid focus-visible:text-acid" href="https://portifolio-bay-zeta.vercel.app/curriculo.pdf" target="_blank" rel="noreferrer">Currículo em PDF</a></li>
               </ul>
             </div>
 
@@ -669,22 +669,22 @@ export default function Portfolio() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nome" className="block font-mono text-xs text-muted">Nome</label>
-                  <input id="nome" name="nome" required autoComplete="name" className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid sm:text-sm" placeholder="Seu nome" />
+                  <input id="nome" name="nome" required autoComplete="name" className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 sm:text-sm" placeholder="Seu nome" />
                 </div>
                 <div>
                   <label htmlFor="email" className="block font-mono text-xs text-muted">E-mail</label>
-                  <input id="email" name="email" type="email" required autoComplete="email" className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid sm:text-sm" placeholder="voce@email.com" />
+                  <input id="email" name="email" type="email" required autoComplete="email" className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 sm:text-sm" placeholder="voce@email.com" />
                 </div>
               </div>
               <div>
                 <label htmlFor="assunto" className="block font-mono text-xs text-muted">Assunto</label>
-                <input id="assunto" name="assunto" required className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid sm:text-sm" placeholder="Sobre o que vamos conversar?" />
+                <input id="assunto" name="assunto" required className="mt-2 w-full border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 sm:text-sm" placeholder="Sobre o que vamos conversar?" />
               </div>
               <div>
                 <label htmlFor="mensagem" className="block font-mono text-xs text-muted">Mensagem</label>
-                <textarea id="mensagem" name="mensagem" required rows={5} className="mt-2 w-full resize-y border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid sm:text-sm" placeholder="Escreva sua mensagem" />
+                <textarea id="mensagem" name="mensagem" required rows={5} className="mt-2 w-full resize-y border-b border-line bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 sm:text-sm" placeholder="Escreva sua mensagem" />
               </div>
-              <button type="submit" className="border border-acid px-5 py-3 font-mono text-xs text-acid transition-colors hover:bg-acid hover:text-base">
+              <button type="submit" className="border border-acid px-5 py-3 font-mono text-xs text-acid transition-colors hover:bg-acid hover:text-base focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20">
                 Enviar mensagem
               </button>
               <p className="font-mono text-[11px] text-muted">Abre o seu aplicativo de e-mail com a mensagem pronta.</p>
