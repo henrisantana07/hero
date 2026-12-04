@@ -86,7 +86,7 @@ const fsSource = `
     `;
 
 /** Fundo em shader WebGL: um vórtice neural que acompanha o ponteiro. O conteúdo vai por cima, em `children`. */
-export default function FundoVorticeNeural({ children, corA = "#8026a6", corB = "#05b3e6", corRolagem = "#260099", opacidade = 0.95, className = "" }: Props) {
+export default function FundoVorticeNeural({ children, corA = "#b6ff00", corB = "#39ff6a", corRolagem = "#0a2e00", opacidade = 0.95, className = "" }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 });

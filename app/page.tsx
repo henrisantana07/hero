@@ -43,8 +43,8 @@ export default function Home() {
               <code>{`import FundoVorticeNeural from "@/components/integra/fundo-vortice-neural";
 
 <FundoVorticeNeural
-  corA="#8026a6"
-  corB="#05b3e6"
+  corA="#b6ff00"
+  corB="#39ff6a"
   className="h-[60vh]"
 >
   <SeuConteudo />
