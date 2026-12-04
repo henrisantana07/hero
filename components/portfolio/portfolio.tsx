@@ -66,6 +66,24 @@ const habilidades = [
   "Algoritmos", "Documentação técnica",
 ];
 
+const iconesPorHabilidade: Record<string, Icone> = {
+  "JavaScript": IconeCodigo,
+  "TypeScript": IconeCodigo,
+  "Java": IconeCodigo,
+  "SQL": IconeCodigo,
+  "PostgreSQL": IconeCodigo,
+  "Node.js": IconeTerminal,
+  "C++": IconeCodigo,
+  "Supabase": IconeExterno,
+  "HTML": IconeDocumento,
+  "CSS": IconeCodigo,
+  "Tailwind": IconeCodigo,
+  "GSAP": IconeCodigo,
+  "Lógica de programação": IconeCodigo,
+  "Algoritmos": IconeCodigo,
+  "Documentação técnica": IconeDocumento,
+};
+
 /** Ordenado pelo início de cada período, do mais antigo para o mais recente. */
 const linhaDoTempo: {
   ano: string;
@@ -142,6 +160,7 @@ function Cabecalho({ n, titulo, meta }: { n: string; titulo: string; meta: strin
 export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
   const carrossel = useRef<HTMLDivElement>(null);
+  const carrosselHabit = useRef<HTMLDivElement>(null);
   const [indice, setIndice] = useState(0);
 
   const irPara = useCallback((passo: -1 | 1) => {
@@ -186,6 +205,10 @@ export default function Portfolio() {
             .from(".hero-line", { yPercent: 110, duration: DUR.heroLine, stagger: 0.1 })
             .from(".hero-sub", { autoAlpha: 0, y: 12, duration: DUR.heroSub }, "-=0.45")
             .from(".hero-meta", { autoAlpha: 0, duration: DUR.heroMeta, stagger: 0.08 }, "-=0.5");
+
+          if (carrosselHabit.current) {
+            gsap.to(carrosselHabit.current, { xPercent: -50, duration: 40, repeat: -1, ease: "none" });
+          }
 
           gsap.utils.toArray<HTMLElement>("[data-reveal]", root.current).forEach((section) => {
             const rule = section.querySelector<HTMLElement>(".reveal-rule");
@@ -422,11 +445,6 @@ export default function Portfolio() {
                   Atualmente, direciono minha carreira para Desenvolvimento Full Stack, com interesse em tecnologias web, integração de APIs, autenticação de usuários, bancos de dados e arquitetura de software. Tenho perfil proativo, facilidade para aprender novas tecnologias e foco em criar soluções eficientes, escaláveis e alinhadas às necessidades dos usuários e das empresas.
                 </p>
               </div>
-              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-line py-5 font-mono text-sm text-muted">
-                {habilidades.map((habilidade) => (
-                  <li key={habilidade}>{habilidade}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
@@ -494,8 +512,29 @@ export default function Portfolio() {
           </div>
         </section>
 
+        <section data-reveal id="habilidades" className="overflow-x-clip pb-24 pt-16 sm:pb-32 sm:pt-20">
+          <Cabecalho n="03" titulo="Habilidades" meta="Stack" />
+          <div className="edge mt-8 overflow-hidden">
+            <div ref={carrosselHabit} className="flex w-max items-center" aria-label="Stack de tecnologias">
+              {[0, 1].map((copia) => (
+                <div key={copia} className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={copia === 1 ? true : undefined}>
+                  {habilidades.map((habilidade, indice) => {
+                    const Icone = iconesPorHabilidade[habilidade] ?? IconeCodigo;
+                    return (
+                      <div key={`${habilidade}-${indice}`} className="flex shrink-0 items-center gap-4">
+                        <Icone className="h-6 w-6 text-muted" />
+                        <span className="whitespace-nowrap font-mono text-sm text-ink">{habilidade}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section data-reveal id="trajetoria" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
-          <Cabecalho n="03" titulo="Trajetória" meta="2022 — 2026" />
+          <Cabecalho n="04" titulo="Trajetória" meta="2022 — 2026" />
           <div className="edge mt-12">
             <div className="relative pl-16">
             <svg className="pointer-events-none absolute bottom-2 left-[13px] top-2 w-1.5 text-line" aria-hidden="true" viewBox="0 0 2 100" preserveAspectRatio="none">
@@ -551,7 +590,7 @@ export default function Portfolio() {
         </section>
 
         <section data-reveal id="contato" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
-          <Cabecalho n="04" titulo="Contato" meta="Resposta em até um dia útil" />
+          <Cabecalho n="05" titulo="Contato" meta="Resposta em até um dia útil" />
           <div className="edge mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="min-w-0">
               <p className="max-w-[24ch] font-display text-[clamp(1.75rem,4vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.05em]">
