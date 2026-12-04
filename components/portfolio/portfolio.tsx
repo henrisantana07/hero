@@ -264,7 +264,7 @@ export default function Portfolio() {
                   trigger: wrap,
                   pin: wrap,
                   start: "top center",
-                  end: "bottom center",
+                  end: "+=300%",
                   scrub: 1,
                   anticipatePin: 1,
                   pinSpacing: true,
