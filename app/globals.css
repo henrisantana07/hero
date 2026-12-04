@@ -1,7 +1,8 @@
-/* hallmark v2.0.0 · edição in-place · tema Carbon Acid (existente) · forma: linha do tempo + rail + carrossel */
-/* critique: as seções ganham forma real — cronologia desenhada em SVG, carrossel com snap e ícones que navegam; nenhum fato novo */
-/* waive: 13 — os três parágrafos de "Sobre" são material fornecido em site.md e seguem na íntegra */
-/* waive: 1 — cores literais remanescentes no shader legado fundo-vortice-neural.tsx (código de terceiro, fora desta edição) */
+/* hallmark v2.0.0 · redesign · Full-Bleed Index · tom brutalista · tema Carbon Acid Brutal (deal manual) */
+/* critique: as regras, os títulos e as imagens chegam às bordas; o vazio lateral passa a carregar índice, ano e fatos reais */
+/* waive: 13 — os três parágrafos de "Sobre" vêm de site.md e seguem na íntegra */
+/* waive: 1 — cores literais restantes no shader legado fundo-vortice-neural.tsx (terceiro, fora desta edição) */
+/* waive: 16 — scripts theme.mjs/sloplint.mjs ausentes nesta instalação; varredura feita à mão */
 
 @tailwind base;
 @tailwind components;
@@ -16,6 +17,8 @@
   --color-acid: 0 255 135;
   --color-line: 31 44 36;
   --color-whats: 37 211 102;
+  --edge: clamp(20px, 3.2vw, 56px);
+  --container: 1440px;
 }
 
 html,
@@ -42,7 +45,60 @@ body {
   outline-offset: 3px;
 }
 
-/* O ScrollToPlugin pede scroll-behavior auto no elemento que ele anima. */
+.edge {
+  padding-inline: max(var(--edge), calc((100vw - var(--container)) / 2));
+}
+
+.edge-left {
+  padding-left: max(var(--edge), calc((100vw - var(--container)) / 2));
+}
+
+.edge-right {
+  padding-right: max(var(--edge), calc((100vw - var(--container)) / 2));
+}
+
+.bleed-left {
+  margin-left: calc(-1 * max(var(--edge), calc((100vw - var(--container)) / 2)));
+}
+
+.bleed-right {
+  margin-right: calc(-1 * max(var(--edge), calc((100vw - var(--container)) / 2)));
+  padding-right: max(var(--edge), calc((100vw - var(--container)) / 2));
+}
+
+.rail-left {
+  left: max(0.75rem, calc((100vw - var(--container)) / 2 - 3.5rem));
+}
+
+.rail-right {
+  right: max(0.75rem, calc((100vw - var(--container)) / 2 - 3.5rem));
+}
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgb(var(--color-line)) 1px, transparent 1px);
+  background-size: 12.5% 100%;
+  opacity: 0.6;
+}
+
+.edge-band {
+  display: none;
+}
+
+@media (min-width: 1600px) {
+  .edge-band {
+    display: flex;
+    width: calc((100vw - var(--container)) / 2 - 1rem);
+  }
+
+  .edge-band-left {
+    left: 0;
+  }
+
+  .edge-band-right {
+    right: 0;
+  }
+}
+
 .carrossel-rail {
   scroll-behavior: auto;
   scrollbar-width: thin;
