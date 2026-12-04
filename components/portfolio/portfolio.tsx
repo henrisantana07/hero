@@ -454,14 +454,9 @@ export default function Portfolio() {
           <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
           <div id="topo" className="edge relative flex h-full flex-col justify-between pb-10 pt-24">
             <div className="flex items-start justify-between gap-6">
-              <p className="hero-meta font-mono text-xs text-muted">Desenvolvedor Júnior</p>
-              <p className="hero-meta font-mono text-xs text-muted">Serra, ES</p>
+              <p className="hero-meta font-mono text-xs text-muted">Desenvolvedor Júnior · Serra, ES</p>
             </div>
             <div>
-              <p className="hero-meta flex items-center gap-3 font-mono text-xs text-muted">
-                <span className="inline-block h-px w-6 bg-acid" aria-hidden="true" />
-                Pronto para novos desafios
-              </p>
               <h1 aria-label="Henrique Santana" className="hero-titulo mt-5 font-display font-bold tracking-[-0.07em] text-ink [overflow-wrap:break-word]">
                 <span className="block overflow-hidden pb-2">
                   <span className="hero-line block">Henrique</span>
@@ -472,10 +467,11 @@ export default function Portfolio() {
               </h1>
               <div className="mt-8 flex flex-wrap items-end gap-6">
                 <p className="hero-sub max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">
-                  Desenvolvedor júnior. Construo interfaces web com TypeScript, Tailwind, Java e PostgreSQL.
+                  Construo interfaces web com TypeScript, Tailwind, Java e PostgreSQL — do suporte ao full stack.
                 </p>
-                <a href="#projetos" className="hero-meta inline-flex border border-acid px-6 py-4 font-mono text-xs text-acid transition-colors hover:bg-acid hover:text-base">
+                <a href="#projetos" className="inline-flex min-h-11 items-center gap-2 border border-acid px-6 py-4 font-mono text-xs text-acid transition-colors hover:bg-acid hover:text-base focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20">
                   Ver projetos
+                  <span className="sr-only">: trabalhos selecionados</span>
                 </a>
               </div>
             </div>
