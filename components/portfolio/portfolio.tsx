@@ -254,23 +254,26 @@ export default function Portfolio() {
           );
 
           if (wrap) {
-            gsap.fromTo(
-              ".timeline-progress",
-              { drawSVG: "0%" },
-              {
-                drawSVG: "100%",
-                ease: "none",
-                scrollTrigger: {
-                  trigger: wrap,
-                  pin: wrap,
-                  start: "70%",
-                  end: "+=300%",
-                  scrub: 1,
-                  anticipatePin: 1,
-                  pinSpacing: true,
+            const tituloTrajetoria = root.current?.querySelector<HTMLElement>("#trajetoria .reveal-title");
+            if (tituloTrajetoria) {
+              gsap.fromTo(
+                ".timeline-progress",
+                { drawSVG: "0%" },
+                {
+                  drawSVG: "100%",
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: tituloTrajetoria,
+                    pin: wrap,
+                    start: "top top",
+                    end: "+=300%",
+                    scrub: 1,
+                    anticipatePin: 1,
+                    pinSpacing: true,
+                  },
                 },
-              },
-            );
+              );
+            }
           }
 
           const itensTimeline = gsap.utils.toArray<HTMLElement>(".timeline-item", root.current);
