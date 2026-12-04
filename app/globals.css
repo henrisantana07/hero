@@ -76,10 +76,7 @@ body {
 }
 
 .hero-grid {
-  position: fixed;
-  background-image: linear-gradient(to right, rgb(var(--color-line)) 1px, transparent 1px);
-  background-size: 12.5% 100%;
-  opacity: 0.6;
+  display: none;
 }
 
 /* Escala fluida da skill desktop-sem-espaco-morto (assets/escala.css):
@@ -95,7 +92,7 @@ body {
 
 @media (min-width: 1600px) {
   .edge-band {
-    display: flex;
+    display: none;
     width: calc((100vw - var(--container)) / 2 - 1rem);
   }
 
@@ -106,6 +103,11 @@ body {
   .edge-band-right {
     right: 0;
   }
+}
+
+/* Ajuste solicitado: as linhas/textos verticais das bandas não devem mais aparecer. */
+.edge-band span {
+  display: none;
 }
 
 .carrossel-rail {
