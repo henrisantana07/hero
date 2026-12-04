@@ -263,8 +263,8 @@ export default function Portfolio() {
                 scrollTrigger: {
                   trigger: wrap,
                   pin: wrap,
-                  start: "top center",
-                  end: "+=300%",
+                  start: "top top",
+                  end: "+=250%",
                   scrub: 1,
                   anticipatePin: 1,
                 },
