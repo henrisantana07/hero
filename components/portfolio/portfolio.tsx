@@ -459,7 +459,7 @@ export default function Portfolio() {
                 className="h-full w-full"
               />
             </div>
-            <div className="min-w-0 lg:col-span-7 lg:pl-10">
+            <div className="min-w-0 lg:col-span-7 lg:pl-10 flex flex-col justify-center">
               <div className="max-w-[70ch] space-y-6 text-base leading-relaxed text-muted [overflow-wrap:break-word]">
                 <p>
                   Técnico em Manutenção e Suporte em Informática integrado ao Ensino Médio, com formação em Desenvolvimento de Sistemas pelo SENAI. Atuo em suporte técnico, redes, sistemas operacionais e infraestrutura de TI, com foco em resolução de problemas e atendimento ao usuário.
