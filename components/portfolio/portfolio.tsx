@@ -407,27 +407,6 @@ export default function Portfolio() {
         <span className="[writing-mode:vertical-rl] rotate-180 font-mono text-xs text-muted">2026</span>
       </div>
 
-      <nav aria-label="Navegação por seções" className="side-rail rail-left fixed top-1/2 z-40 hidden -translate-y-1/2 xl:block">
-        <div className="relative w-11 py-4">
-          <svg className="pointer-events-none absolute bottom-4 left-[21px] top-4 w-px text-line" aria-hidden="true" viewBox="0 0 1 100" preserveAspectRatio="none">
-            <line x1="0.5" y1="0" x2="0.5" y2="100" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <svg className="pointer-events-none absolute bottom-4 left-[21px] top-4 w-px text-acid" aria-hidden="true" viewBox="0 0 1 100" preserveAspectRatio="none">
-            <line className="rail-progress" x1="0.5" y1="0" x2="0.5" y2="100" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <ul className="relative flex flex-col gap-1">
-            {secoes.map(({ id, label, Icone }) => (
-              <li key={id} data-rail={id}>
-                <a href={`#${id}`} aria-label={label} className="side-rail-link relative flex h-11 w-11 items-center justify-center text-muted hover:text-acid">
-                  <Icone className="h-4 w-4" />
-                  <span className={`side-mark pointer-events-none absolute left-[21px] top-2 h-7 w-px bg-acid ${id === "sobre" ? "side-mark-ativo" : ""}`} aria-hidden="true" />
-                  <span className="side-tip pointer-events-none absolute left-12 whitespace-nowrap border border-line bg-base px-2 py-1 font-mono text-[11px] text-ink">{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
 
       <aside aria-label="Localização e ano" className="rail-right fixed top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-5 xl:flex">
         <span className="[writing-mode:vertical-rl] font-mono text-[11px] text-muted">Serra, ES</span>
