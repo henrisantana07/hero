@@ -533,18 +533,27 @@ export default function Portfolio() {
               if (event.key === "ArrowLeft") { event.preventDefault(); irPara(-1); }
             }}
           >
-            {projetos.map((projeto, i) => (
-              <article key={projeto.titulo} data-card className="carrossel-card w-[84%] min-w-0 shrink-0 snap-start sm:w-[34rem] lg:w-[38rem]">
-                <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden border border-line bg-paper">
-                  <Image
-                    src={projeto.imagem}
-                    alt={`Prévia do projeto ${projeto.titulo}`}
-                    fill
-                    priority={i === 0}
-                    sizes="(max-width: 640px) 84vw, 38rem"
-                    className="object-cover"
-                  />
-                </div>
+            {projetos.map((projeto, i) => {
+              const ativo = i === indice;
+              return (
+                <article
+                  key={projeto.titulo}
+                  data-card
+                  data-ativo={ativo}
+                  aria-current={ativo ? true : undefined}
+                  className={`carrossel-card w-[84%] min-w-0 shrink-0 snap-start sm:w-[34rem] lg:w-[38rem] ${ativo ? 'ring-2 ring-acid ring-offset-2 ring-offset-base' : ''}`}
+                >
+                  <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden border border-line bg-paper">
+                    <Image
+                      src={projeto.imagem}
+                      alt={`Prévia do projeto ${projeto.titulo}`}
+                      fill
+                      priority={i === 0}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      sizes="(max-width: 640px) 84vw, 38rem"
+                      className="object-cover"
+                    />
+                  </div>
                 <p className="mt-5 font-mono text-xs text-acid">{projeto.categoria}</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl [overflow-wrap:break-word]">{projeto.titulo}</h3>
                 <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted [overflow-wrap:break-word]">{projeto.descricao}</p>
@@ -557,7 +566,8 @@ export default function Portfolio() {
                   </a>
                 </div>
               </article>
-            ))}
+            );
+          })}
           </div>
         </section>
 
@@ -581,7 +591,7 @@ export default function Portfolio() {
                         className="habilidade-icone h-6 w-6 text-ink transition-colors duration-300 group-hover:text-acid"
                       />
                       <span className="whitespace-nowrap font-mono text-sm text-ink transition-colors duration-300 group-hover:text-acid">{nome}</span>
-                      <span className="ml-auto font-mono text-[10px] text-muted/60">{categoria}</span>
+                      <span className="ml-auto font-mono text-[10px] text-muted">{categoria}</span>
                     </div>
                   ))}
                 </div>
