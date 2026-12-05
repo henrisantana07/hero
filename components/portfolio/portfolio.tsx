@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ComponentType, type FormEvent } from "react";
+import { useCallback, useRef, useState, type ComponentType, type FormEvent } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import FundoVorticeNeural from "@/components/integra/fundo-vortice-neural";
 import {
   IconeAlgoritmo,
+  IconeAnterior,
   IconeBanco,
   IconeCodigo,
   IconeCpp,
@@ -27,6 +28,7 @@ import {
   IconePastas,
   IconePessoa,
   IconePostgres,
+  IconeProximo,
   IconeRelogio,
   IconeSupabase,
   IconeTerminal,
@@ -433,7 +435,7 @@ export default function Portfolio() {
           <Cabecalho n="01" titulo="Sobre" meta="Serra, ES, Brasil" />
           <div className="edge mt-10 grid gap-10 lg:grid-cols-12 lg:gap-0">
             <div className="bleed-left relative min-h-[420px] min-w-0 overflow-hidden border border-line bg-paper lg:col-span-5 lg:min-h-[620px] lg:border-l-0">
-              <Image src="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-center" />
+            <Image src="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1080px) 100vw, 80vw" className="object-cover object-center" />
             </div>
             <div className="min-w-0 lg:col-span-7 lg:pl-10">
               <div className="max-w-[70ch] space-y-6 text-base leading-relaxed text-muted [overflow-wrap:break-word]">
