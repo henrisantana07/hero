@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState, type ComponentType, type FormEvent } from "react";
 import Image from "next/image";
+import Lanyard from "./Lanyard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
@@ -435,7 +436,28 @@ export default function Portfolio() {
           <Cabecalho n="01" titulo="Sobre" meta="Serra, ES, Brasil" />
           <div className="edge mt-10 grid gap-10 lg:grid-cols-12 lg:gap-0">
             <div className="bleed-left relative min-h-[420px] min-w-0 overflow-hidden border border-line bg-paper lg:col-span-5 lg:min-h-[620px] lg:border-l-0">
-            <Image src="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp" alt="Foto de Henrique Santana" fill priority sizes="(max-width: 1080px) 100vw, 80vw" className="object-cover object-center" />
+            <Lanyard
+                frontImage="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp"
+                backImage="/f0c5949c-0de3-4526-920c-a97ece87d6da.webp"
+                imageFit="cover"
+                cardColor="#00ff1e"
+                orientation="portrait"
+                finish="glossy"
+                cornerRadius={0.5}
+                size={0.6}
+                anchor="center"
+                strapLength={0.5}
+                strapColor="#000000"
+                strapWidth={0.65}
+                metal="graphite"
+                gravity={1}
+                damping={0.5}
+                elasticity={0.5}
+                breeze={0.5}
+                interactive
+                intro
+                className="h-full w-full"
+              />
             </div>
             <div className="min-w-0 lg:col-span-7 lg:pl-10">
               <div className="max-w-[70ch] space-y-6 text-base leading-relaxed text-muted [overflow-wrap:break-word]">
