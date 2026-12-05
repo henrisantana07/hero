@@ -444,7 +444,7 @@ export default function Portfolio() {
                 orientation="portrait"
                 finish="glossy"
                 cornerRadius={0.5}
-                size={0.6}
+                size={0.8}
                 anchor="center"
                 strapLength={0.5}
                 strapColor="#000000"
