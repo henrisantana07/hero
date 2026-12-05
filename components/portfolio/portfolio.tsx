@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type ComponentType, type FormEvent } from "react";
+import { useRef, type ComponentType, type FormEvent } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,7 +10,6 @@ import { useGSAP } from "@gsap/react";
 import FundoVorticeNeural from "@/components/integra/fundo-vortice-neural";
 import {
   IconeAlgoritmo,
-  IconeAnterior,
   IconeBanco,
   IconeCodigo,
   IconeCpp,
@@ -28,7 +27,6 @@ import {
   IconePastas,
   IconePessoa,
   IconePostgres,
-  IconeProximo,
   IconeRelogio,
   IconeSupabase,
   IconeTerminal,
@@ -174,36 +172,9 @@ function Cabecalho({ n, titulo, meta }: { n: string; titulo: string; meta: strin
 
 export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
-  const carrossel = useRef<HTMLDivElement>(null);
   const carrosselHabit = useRef<HTMLDivElement>(null);
   const habilidadesSection = useRef<HTMLDivElement>(null);
   const trajetoriaWrap = useRef<HTMLDivElement>(null);
-  const [indice, setIndice] = useState(0);
-
-  const irPara = useCallback((passo: -1 | 1) => {
-    const rail = carrossel.current;
-    if (!rail) return;
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-card]"));
-    if (!cards.length) return;
-    const atual = cards.findIndex((card) => card.offsetLeft >= rail.scrollLeft - 4);
-    const alvo = Math.min(Math.max((atual < 0 ? 0 : atual) + passo, 0), cards.length - 1);
-    const x = cards[alvo].offsetLeft;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      rail.scrollLeft = x;
-    } else {
-      gsap.to(rail, { scrollTo: x, duration: 0.6, ease: EASE.soft, overwrite: "auto" });
-    }
-    setIndice(alvo);
-  }, []);
-
-  const aoRolarCarrossel = useCallback(() => {
-    const rail = carrossel.current;
-    if (!rail) return;
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-card]"));
-    const atual = cards.findIndex((card) => card.offsetLeft >= rail.scrollLeft + 8);
-    setIndice(atual < 0 ? cards.length - 1 : atual);
-  }, []);
 
   useGSAP(
     () => {
@@ -482,65 +453,15 @@ export default function Portfolio() {
 
         <section data-reveal id="projetos" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
           <Cabecalho n="02" titulo="Projetos" meta="Trabalhos selecionados" />
-          <div className="edge mt-8 flex items-end justify-between gap-6">
-            <p className="max-w-[40ch] text-sm leading-relaxed text-muted">Use as setas, o teclado ou arraste para ver os trabalhos.</p>
-            <div className="flex shrink-0 items-center gap-4">
-              <p className="font-mono text-xs text-muted" aria-live="polite">
-                {String(indice + 1).padStart(2, "0")} / {String(projetos.length).padStart(2, "0")}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => irPara(-1)}
-                  disabled={indice === 0}
-                  aria-label="Item anterior"
-                  className={`inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 ${indice === 0 ? 'disabled:cursor-not-allowed disabled:opacity-40' : ''}`}
-                >
-                  <IconeAnterior className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => irPara(1)}
-                  disabled={indice === projetos.length - 1}
-                  aria-label="Próximo item"
-                  className={`inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 ${indice === projetos.length - 1 ? 'disabled:cursor-not-allowed disabled:opacity-40' : ''}`}
-                >
-                  <IconeProximo className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div
-            ref={carrossel}
-            className="carrossel-rail edge-left bleed-right relative mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
-            tabIndex={0}
-            role="region"
-            aria-label="Trabalhos selecionados"
-            onScroll={aoRolarCarrossel}
-            onKeyDown={(event) => {
-              if (event.target !== event.currentTarget) return;
-              if (event.key === "ArrowRight") { event.preventDefault(); irPara(1); }
-              if (event.key === "ArrowLeft") { event.preventDefault(); irPara(-1); }
-            }}
-          >
-            {projetos.map((projeto, i) => {
-              const ativo = i === indice;
-              return (
-                <article
-                  key={projeto.titulo}
-                  data-card
-                  data-ativo={ativo}
-                  aria-current={ativo ? true : undefined}
-                  className={`carrossel-card shrink-0 snap-start min-w-0 ${ativo ? 'ring-2 ring-acid ring-offset-2 ring-offset-base' : ''} sm:w-[34rem] lg:w-[38rem] w-[84%]`}
-                >
+          <div className="edge mt-8">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projetos.map((projeto) => (
+                <article key={projeto.titulo} className="projeto-card min-w-0">
                   <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden border border-line bg-paper">
                     <Image
                       src={projeto.imagem}
                       alt={`Prévia do projeto ${projeto.titulo}`}
                       fill
-                      priority={i === 0}
-                      loading={i === 0 ? 'eager' : 'lazy'}
                       sizes="(max-width: 640px) 84vw, 38rem"
                       className="object-cover"
                     />
@@ -557,8 +478,8 @@ export default function Portfolio() {
                     </a>
                   </div>
                 </article>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </section>
 
