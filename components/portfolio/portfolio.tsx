@@ -510,10 +510,22 @@ export default function Portfolio() {
                 {String(indice + 1).padStart(2, "0")} / {String(projetos.length).padStart(2, "0")}
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => irPara(-1)} disabled={indice === 0} aria-label="Projeto anterior" className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 disabled:cursor-not-allowed disabled:opacity-40">
+                <button
+                  type="button"
+                  onClick={() => irPara(-1)}
+                  disabled={indice === 0}
+                  aria-label="Item anterior"
+                  className={`inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 ${indice === 0 ? 'disabled:cursor-not-allowed disabled:opacity-40' : ''}`}
+                >
                   <IconeAnterior className="h-4 w-4" />
                 </button>
-                <button type="button" onClick={() => irPara(1)} disabled={indice === projetos.length - 1} aria-label="Próximo projeto" className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 disabled:cursor-not-allowed disabled:opacity-40">
+                <button
+                  type="button"
+                  onClick={() => irPara(1)}
+                  disabled={indice === projetos.length - 1}
+                  aria-label="Próximo item"
+                  className={`inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-acid hover:text-acid focus-visible:border-acid focus-visible:ring-2 focus-visible:ring-acid/20 ${indice === projetos.length - 1 ? 'disabled:cursor-not-allowed disabled:opacity-40' : ''}`}
+                >
                   <IconeProximo className="h-4 w-4" />
                 </button>
               </div>
@@ -522,9 +534,9 @@ export default function Portfolio() {
 
           <div
             ref={carrossel}
-            className="carrossel-rail edge-left bleed-right relative mt-8 flex snap-x snap-proximity gap-5 overflow-x-auto pb-4"
+            className="carrossel-rail edge-left bleed-right relative mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
             tabIndex={0}
-            role="group"
+            role="region"
             aria-label="Trabalhos selecionados"
             onScroll={aoRolarCarrossel}
             onKeyDown={(event) => {
@@ -541,7 +553,7 @@ export default function Portfolio() {
                   data-card
                   data-ativo={ativo}
                   aria-current={ativo ? true : undefined}
-                  className={`carrossel-card w-[84%] min-w-0 shrink-0 snap-start sm:w-[34rem] lg:w-[38rem] ${ativo ? 'ring-2 ring-acid ring-offset-2 ring-offset-base' : ''}`}
+                  className={`carrossel-card shrink-0 snap-start min-w-0 ${ativo ? 'ring-2 ring-acid ring-offset-2 ring-offset-base' : ''} sm:w-[34rem] lg:w-[38rem] w-[84%]`}
                 >
                   <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden border border-line bg-paper">
                     <Image
@@ -554,20 +566,20 @@ export default function Portfolio() {
                       className="object-cover"
                     />
                   </div>
-                <p className="mt-5 font-mono text-xs text-acid">{projeto.categoria}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl [overflow-wrap:break-word]">{projeto.titulo}</h3>
-                <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted [overflow-wrap:break-word]">{projeto.descricao}</p>
-                <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-3">
-                  <p className="font-mono text-[11px] text-muted">{projeto.stack}</p>
-                  <a href={projeto.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-acid focus-visible:text-acid">
-                    <IconeExterno className="h-3.5 w-3.5" />
-                    Abrir projeto
-                    <span className="sr-only">: {projeto.titulo}</span>
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+                  <p className="mt-5 font-mono text-xs text-acid">{projeto.categoria}</p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl [overflow-wrap:break-word]">{projeto.titulo}</h3>
+                  <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted [overflow-wrap:break-word]">{projeto.descricao}</p>
+                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-3">
+                    <p className="font-mono text-[11px] text-muted">{projeto.stack}</p>
+                    <a href={projeto.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-acid focus-visible:text-acid">
+                      <IconeExterno className="h-3.5 w-3.5" />
+                      Abrir projeto
+                      <span className="sr-only">: {projeto.titulo}</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
